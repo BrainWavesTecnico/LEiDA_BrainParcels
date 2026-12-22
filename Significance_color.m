@@ -14,7 +14,7 @@ function color = Significance_color(pval,K,rangeK)
 %           dark red   p <= 0.05
 %           black      otherwise
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if pval <= 0.05/sum(rangeK)
     color = [0.07, 0.62, 1.00];   % dark blue

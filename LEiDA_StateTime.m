@@ -20,7 +20,7 @@ function LEiDA_StateTime
 %
 % Tutorial: README.md
 % Version:  V2.0, October 2026
-% Authors:  Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Authors:  Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %           Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 %% A: USER INPUT PARAMETERS

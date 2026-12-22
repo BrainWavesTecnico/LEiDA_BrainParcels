@@ -11,7 +11,7 @@ function Plot_K_vector_numbered(data_dir,save_dir,selectedK,parcellation)
 % OUTPUT:
 % .fig/.png     Plot each centroid as a barplot and number of each area
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with the Kmeans results (output from LEiDA_cluster.m)

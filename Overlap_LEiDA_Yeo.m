@@ -49,7 +49,7 @@ function [dice_V_yeo7,overlap_yeo7,dice_max,frac_V_yeo7] = Overlap_LEiDA_Yeo(par
 % frac_V_yeo7     (n_K x max(K) x 7) fraction of each FC state (weighted)
 %                 within each network
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, University of Minho, miguel.farinha@ccabraga.org
 
 if nargin < 5 || isempty(relative_threshold)

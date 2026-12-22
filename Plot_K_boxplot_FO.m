@@ -19,7 +19,7 @@ function Plot_K_boxplot_FO(data_dir,stats_file,save_dir,selectedK,parcellation)
 %               condition across FC states
 %
 % Authors: Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
-%          Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+%          Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 load([data_dir 'LEiDA_Clusters.mat'], 'Kmeans_results', 'rangeK');
 k = find(rangeK == selectedK);

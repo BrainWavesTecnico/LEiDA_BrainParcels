@@ -13,7 +13,7 @@ function Plot_K_vector_labelled(data_dir,save_dir,selectedK,centroid,parcellatio
 % .fig/.png     Plot centtroid as a barplot and label each area
 %               according to the applied parcellation
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with the Kmeans results (output from LEiDA_cluster.m)

@@ -12,7 +12,7 @@ function Plot_K_matrix(data_dir,save_dir,selectedK,parcellation)
 % .fig/.png     Plot of centroids rendered in 3D glass brain stating
 %               the overlap of each with the Yeo networks
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with the Kmeans results (output from LEiDA_cluster.m)

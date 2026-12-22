@@ -35,7 +35,7 @@ function results = LEiDA_compare_conditions(X,Index_Conditions,subjects,cond,pai
 % results.cond_pairs    (n_pairs x 2) conditions compared in each pair
 % results.paired        (n_pairs x 1) 1 if the pair was tested as paired
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 n_Cond = numel(cond);
 n_pairs = n_Cond*(n_Cond-1)/2;

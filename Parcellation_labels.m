@@ -11,7 +11,7 @@ function labels = Parcellation_labels(parcellation,n_areas)
 % OUTPUT:
 % labels        (n_areas x 1) cell array with the name of each area
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 labels = arrayfun(@(n) sprintf('Area %d',n),(1:n_areas)','UniformOutput',false);
 

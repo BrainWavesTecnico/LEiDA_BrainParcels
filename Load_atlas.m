@@ -26,7 +26,7 @@ function Atlas = Load_atlas(parcellation)
 %   name        short name of the atlas
 % Empty ([]) if the atlas is not found.
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 persistent cache
 if isempty(cache)

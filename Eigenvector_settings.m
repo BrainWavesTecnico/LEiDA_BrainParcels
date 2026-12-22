@@ -10,7 +10,7 @@ function Settings = Eigenvector_settings(P)
 % OUTPUT:
 % Settings  struct with the settings
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 names = {'Data_directory','Data_space','File_pattern','Data_orientation','Data_variable',...
          'Subject_list','N_areas','apply_filter'};

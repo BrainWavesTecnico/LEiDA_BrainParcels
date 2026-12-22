@@ -14,7 +14,7 @@ function Plot_subj_stairs(data_dir,save_dir,selectedK,subj)
 %               subject as a stairs plot
 %
 % Authors: Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
-%          Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+%          Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 % File with leading eigenvectors (output from LEiDA_data.m)
 file_V1 = 'LEiDA_EigenVectors.mat';

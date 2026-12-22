@@ -14,7 +14,7 @@ function Plot_K_diffs_transitions(data_dir,selectedK)
 %               each pair of conditions
 %
 % Authors: Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
-%          Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+%          Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 % File with results for the fractional occupancy  (output from LEiDA_stats_FracOccup.m)
 file_TM = 'LEiDA_Stats_TransitionMatrix.mat';

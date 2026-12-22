@@ -34,7 +34,7 @@ function [V1_all,Time_sessions,Data_info] = LEiDA_data(data_dir,file_pattern,sav
 % Also saves Scan_info, a table with the file, subject and session of each
 % scan (subject and session are read from BIDS-like paths, sub-XXX/ses-YYY)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LEADING EIGENVECTORS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%');

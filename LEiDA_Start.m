@@ -21,7 +21,7 @@ function P = LEiDA_Start(P)
 %
 % Tutorial: README.md
 % Version:  V2.0, October 2026
-% Authors:  Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors:  Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %           Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 if nargin == 0

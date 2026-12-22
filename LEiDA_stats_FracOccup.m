@@ -31,7 +31,7 @@ function LEiDA_stats_FracOccup(data_dir,Index_Conditions,cond,pair,n_permutation
 % effectsize_signed, effectsize_ci  signed effect size and its 95%
 %               bootstrap confidence interval
 %
-% Author: Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 if nargin < 7 || isempty(stats_level)

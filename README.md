@@ -8,6 +8,9 @@
 6. [Format of the inputs](#format-of-the-inputs)
 7. [Functions](#functions)
 8. [Additional analyses](#additional-analyses)
+9. [Citation](#citation)
+10. [Credits](#credits)
+11. [Contact](#contact)
 
 ---
 
@@ -51,7 +54,7 @@ A typical sequence:
 - ***Data_orientation***: `'AreasxTime'`, `'TimexAreas'` or `'auto'`;
 - ***Data_variable***: name of the variable (or struct field) with the time series in .mat files; `''` to detect it automatically;
 - ***Subject_list***: optional text file with the IDs of the subjects to include (one per line, e.g. `sub-01`); `''` to use all files;
-- ***Parcellation***: atlas of the data, needed to parcellate data in MNI space and to render the FC states in the brain. Either the full path of the atlas as a NIfTI file with integer labels in MNI space, at its own resolution (as delivered, e.g. the same file used to parcellate the data), or one of the atlases included in *ParcelsMNI2mm.mat* (FSL MNI152 2mm grid): `'AAL116'`, `'AAL120'`, `'dbs80'`, `'Desikan'`, `'Schaefer100'`, `'glasser360'`. The names of the areas of a NIfTI atlas can be given in a text file with the same name and extension .txt, .tsv or .csv (one area per line, in the order of the labels, optionally preceded by the label number). `''` if no atlas is available (the brain figures are then skipped);
+- ***Parcellation***: atlas of the data, needed to parcellate data in MNI space and to render the FC states in the brain. Either the full path of the atlas as a NIfTI file with integer labels in MNI space, at its own resolution (as delivered, e.g. the same file used to parcellate the data), or one of the atlases included in *ParcelsMNI2mm.mat* (FSL MNI152 2mm grid): `'AAL116'`, `'AAL120'`, `'dbs80'`, `'Desikan'`, `'Schaefer100'`, `'glasser360'`. Note that `'Schaefer100'` has 119 areas: the 100 cortical areas of Schaefer et al. (2018, ordered by the 7 Yeo networks) and 19 subcortical areas, in this order: left thalamus, caudate, putamen, pallidum, hippocampus, amygdala, accumbens and ventral diencephalon (101-108), the same on the right (109-116), left and right cerebellar cortex (117-118) and brainstem (119). Set *N_areas* = 100 to use only the cortex, or if your data were parcellated with the original 100 areas. The names of the areas of a NIfTI atlas can be given in a text file with the same name and extension .txt, .tsv or .csv (one area per line, in the order of the labels, optionally preceded by the label number). `''` if no atlas is available (the brain figures are then skipped);
 - ***N_areas***: number of areas to consider (the first *N_areas* of the data, e.g. 90 for the cerebrum areas of AAL116); `[]` for all;
 - ***TR***, ***apply_filter***, ***flp***, ***fhi***: repetition time (s) and optional band-pass filter (0/1, lowpass and highpass frequencies);
 - ***rangeK***: numbers of FC states K to compute (default `2:20`);
@@ -154,7 +157,7 @@ Analysis:
 | *Export_centroids_nifti* | Saves the centroids of each K as 4D NIfTI files in MNI space |
 | *LEiDA_data* | Reads the scans (any orientation and file format), repairs missing or flat areas, and computes the leading eigenvector of the phase coherence at each TR |
 | *TemporalFiltering* | Band-pass Butterworth filter of the time series |
-| *LEiDA_cluster* | k-means clustering (cosine distance) of all eigenvectors for each K; states ordered by occupancy |
+| *LEiDA_cluster* | k-means clustering (cosine distance) of all eigenvectors for each K, with a fixed seed so that the results are reproducible; states ordered by occupancy |
 | *LEiDA_conditions* | Condition of each scan from tags in the file paths or a metadata table |
 | *LEiDA_stats_FracOccup* | Fractional occupancy of each FC state in each scan, and tests between conditions |
 | *LEiDA_compare_conditions* | Tests between each pair of conditions (paired/unpaired, per subject or scan) |
@@ -205,3 +208,50 @@ These functions have not been revised for V2.0 and still need their own paramete
 - *EigenVectors_VoxelSpace*, *Plot_K_V1_VoxelSpace*, *Plot_K_V1_VoxelSpace_Slice*, *VIDEO_fMRI_Slices*: voxel-space visualisations (see also the LEiDA_Voxel repository);
 - *Parcellate_ABIDE_func_preproc*: parcellation of the ABIDE dataset;
 - *Plot_C_summary*, *Plot_C_vector_labelled*, *Plot_C_vector_ordered*, *Plot_C_boxplot_FO*, *Plot_K_vector_labelled*: previous single-state figures, replaced by *Plot_Centroid_Summary*.
+
+---
+
+## Citation
+
+If you use this toolbox, please cite:
+
+> Cabral J, Vidaurre D, Marques P, Magalhães R, Silva Moreira P, Miguel Soares J, Deco G, Sousa N, Kringelbach ML (2017). Cognitive performance in healthy older adults relates to spontaneous switching between states of functional connectivity during rest. *Scientific Reports* 7:5135. https://doi.org/10.1038/s41598-017-05425-7
+
+and the version of the toolbox used (see *CITATION.cff*, or *Cite this repository* on GitHub). Please also cite the atlas used and, if you show the overlap with the resting-state networks, Yeo et al. (2011).
+
+---
+
+## Credits
+
+The toolbox is distributed under the MIT license (*LICENSE*). The atlases and functions below were created by others and keep their own terms: check them at the source before redistributing or using them commercially.
+
+Atlases and templates (*ParcelsMNI2mm.mat* and *MNI152_\*.nii*):
+
+| Name | Areas | Reference |
+|---|---|---|
+| *AAL116* | 116 | Tzourio-Mazoyer et al. (2002), *NeuroImage* 15:273-289, https://doi.org/10.1006/nimg.2001.0978 |
+| *AAL120* (AAL2) | 120 | Rolls et al. (2015), *NeuroImage* 122:1-5, https://doi.org/10.1016/j.neuroimage.2015.07.075 |
+| *Desikan* | 70 | Desikan et al. (2006), *NeuroImage* 31:968-980, https://doi.org/10.1016/j.neuroimage.2006.01.021 |
+| *Schaefer100* | 100 + 19 | Schaefer et al. (2018), *Cerebral Cortex* 28:3095-3114, https://doi.org/10.1093/cercor/bhx179 (MIT license, Computational Brain Imaging Group), with 19 subcortical areas added |
+| *glasser360* | 360 | Glasser et al. (2016), *Nature* 536:171-178, https://doi.org/10.1038/nature18933 |
+| *dbs80* (DK80) | 62 + 18 | Mindboggle version of the Desikan-Killiany atlas, Klein and Tourville (2012), *Frontiers in Neuroscience* 6:171, https://doi.org/10.3389/fnins.2012.00171, with 18 subcortical areas added |
+| *Yeo7* | 7 | Yeo et al. (2011), *Journal of Neurophysiology* 106:1125-1165, https://doi.org/10.1152/jn.00338.2011 |
+| *MNI152_T1* brain masks | | MNI152 template, as distributed with FSL |
+
+Functions:
+
+| Function | Author |
+|---|---|
+| *linspecer* | Jonathan C. Lansey (BSD license, *licenses/linspecer.txt*), with colors from ColorBrewer (Cynthia Brewer, Mark Harrower and The Pennsylvania State University) |
+| *subplot_tight* | Nikolay S. (MATLAB File Exchange) |
+| *rand_index* | Chris McComb (BSD license, *licenses/rand_index.txt*) |
+| *dunns* | Julian Ramos (MATLAB File Exchange) |
+| *pdfc_diametrical_clustering*, *pdfc_diametrical_clustering_plusplus* | Anders S. Olsen (https://github.com/anders-s-olsen/psilocybin_dynamic_FC): please cite Olsen et al. (2022), *NeuroImage* 264:119716, https://doi.org/10.1016/j.neuroimage.2022.119716 |
+
+---
+
+## Contact
+
+Joana Cabral, Instituto Superior Técnico, University of Lisbon: joanabcabral@tecnico.ulisboa.pt
+
+Questions and problems can also be reported in the [issues](https://github.com/BrainWavesTecnico/LEiDA_BrainParcels/issues) of this repository.

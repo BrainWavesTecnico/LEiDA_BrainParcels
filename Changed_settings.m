@@ -12,7 +12,7 @@ function changed = Changed_settings(Saved,Current,n_areas_used)
 % OUTPUT:
 % changed       cell array with the names of the settings that differ
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 changed = {};
 names = union(fieldnames(Saved),fieldnames(Current));

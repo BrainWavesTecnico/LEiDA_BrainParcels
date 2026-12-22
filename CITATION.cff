@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this toolbox, please cite the article below and the version of the software you used."
+title: "LEiDA_BrainParcels: Leading Eigenvector Dynamics Analysis (LEiDA) of parcellated fMRI data"
+type: software
+version: "2.0"
+license: MIT
+repository-code: "https://github.com/BrainWavesTecnico/LEiDA_BrainParcels"
+authors:
+  - family-names: Cabral
+    given-names: Joana
+    email: joanabcabral@tecnico.ulisboa.pt
+    affiliation: "Instituto Superior Técnico, University of Lisbon"
+  - family-names: Farinha
+    given-names: Miguel
+    affiliation: "ICVS/2CA-Braga"
+keywords:
+  - fMRI
+  - functional connectivity
+  - brain dynamics
+  - LEiDA
+preferred-citation:
+  type: article
+  title: "Cognitive performance in healthy older adults relates to spontaneous switching between states of functional connectivity during rest"
+  authors:
+    - family-names: Cabral
+      given-names: Joana
+    - family-names: Vidaurre
+      given-names: Diego
+    - family-names: Marques
+      given-names: Paulo
+    - family-names: Magalhães
+      given-names: Ricardo
+    - family-names: "Silva Moreira"
+      given-names: Pedro
+    - family-names: "Miguel Soares"
+      given-names: José
+    - family-names: Deco
+      given-names: Gustavo
+    - family-names: Sousa
+      given-names: Nuno
+    - family-names: Kringelbach
+      given-names: "Morten L."
+  journal: "Scientific Reports"
+  volume: 7
+  start: 5135
+  year: 2017
+  doi: 10.1038/s41598-017-05425-7

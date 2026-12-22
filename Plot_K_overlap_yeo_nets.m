@@ -14,7 +14,7 @@ function Plot_K_overlap_yeo_nets(data_dir,save_dir,selectedK,parcellation)
 % .fig/.png     Plot of the overlap of each PL state with each of the RSNs
 %               defined in Yeo et al., (2011)
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with the Kmeans results (output from LEiDA_cluster.m)

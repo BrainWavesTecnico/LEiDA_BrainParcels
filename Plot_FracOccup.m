@@ -19,7 +19,7 @@ function Plot_FracOccup(data_dir)
 %               comparison of the fractional occupancy of FC states
 %               for each pair of conditions
 %
-% Authors: Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with results for the fractional occupancy  (output from LEiDA_stats_FracOccup.m)

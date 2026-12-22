@@ -13,7 +13,7 @@ function Order = Areas_order(parcellation,n_areas)
 % OUTPUT:
 % Order         (1 x n_areas) order of the areas
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if startsWith(lower(parcellation),'aal')
     Order = [1:2:n_areas n_areas-mod(n_areas,2):-2:2];

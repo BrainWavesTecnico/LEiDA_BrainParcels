@@ -15,7 +15,7 @@ function Plot_C_boxplot_FO(data_dir,save_dir,selectedK,centroid,parcellation)
 %               condition for the selected centroid
 %
 % Authors: Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
-%          Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+%          Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 % File with the Kmeans results (output from LEiDA_cluster.m)
 file_cluster = 'LEiDA_Clusters.mat';

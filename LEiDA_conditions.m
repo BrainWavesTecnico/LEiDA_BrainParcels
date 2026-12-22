@@ -34,7 +34,7 @@ function [Index_Conditions,Condition_tags,Scan_info] = LEiDA_conditions(data_dir
 %
 % The outputs are saved in LEiDA_Conditions.mat
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CONDITIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%');
 disp(' ')

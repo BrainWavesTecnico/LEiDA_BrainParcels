@@ -10,7 +10,7 @@ function Plot_K_V1_VoxelSpace_Slice(leida_dir,selectedK)
 % .fig/.png     Plot of centroids in different slices in MNI 10mm voxel
 %               space
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % INPUT EXAMPLES:

@@ -46,7 +46,7 @@ function stats = permutation_test(A,B,paired,n_permutations,n_bootstraps)
 % stats.diffs         (1 x M) difference between the means
 % stats.n             number of observations [n1 n2] (pairs if paired)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if paired && size(A,1) ~= size(B,1)
     error('LEiDA:stats','Paired samples must have the same number of observations');

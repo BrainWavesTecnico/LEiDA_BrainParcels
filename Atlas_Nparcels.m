@@ -11,7 +11,7 @@ function N_parcels = Atlas_Nparcels(parcellation)
 % N_parcels     number of parcels in the atlas; empty if parcellation is
 %               empty or not available
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 N_parcels = [];
 if isempty(parcellation)

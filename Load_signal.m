@@ -10,7 +10,7 @@ function signal = Load_signal(file,data_variable)
 % OUTPUT:
 % signal          time series, in the orientation of the file
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 [~,~,ext] = fileparts(file);
 if strcmpi(ext,'.mat')

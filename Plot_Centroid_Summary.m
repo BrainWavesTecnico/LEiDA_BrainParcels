@@ -26,7 +26,7 @@ function Plot_Centroid_Summary(results_dir,stats_file,save_dir,selectedK,selecte
 % OUTPUT:
 % .fig/.png     K<selectedK>C<selectedC>_Summary in save_dir
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 load(fullfile(results_dir,'LEiDA_Clusters.mat'),'Kmeans_results','rangeK');

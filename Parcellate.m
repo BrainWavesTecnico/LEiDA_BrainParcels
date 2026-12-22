@@ -26,7 +26,7 @@ function Parcellate(data_dir,file_pattern,save_dir,parcellation,n_areas)
 % the scan) or NaN are excluded from the mean. Areas without any voxel with
 % signal are NaN (and replaced by low-amplitude noise in LEiDA_data).
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PARCELLATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%');

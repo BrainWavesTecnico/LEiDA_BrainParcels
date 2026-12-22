@@ -29,7 +29,7 @@ function LEiDA_Main
 %
 % Tutorial: README.md
 % Version:  V2.0, October 2026
-% Authors:  Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors:  Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %           Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 %% 1: DATA AND RUN
@@ -75,7 +75,9 @@ P.Subject_list = '';
 %     Load_atlas). E.g. '/path/to/atlases/HarvardOxford-cort-maxprob-thr25-2mm.nii.gz'
 %   - one of the atlases included in ParcelsMNI2mm.mat (FSL MNI152 2mm
 %     grid): 'AAL116', 'AAL120', 'dbs80', 'Desikan', 'Schaefer100',
-%     'glasser360'
+%     'glasser360'. Note that 'Schaefer100' has 119 areas: the 100 cortical
+%     areas and 19 subcortical ones (set N_areas = 100 to use only the cortex,
+%     or if the data were parcellated with the original 100 areas)
 % Set to '' if no atlas is available (the brain figures are then skipped).
 P.Parcellation = 'AAL116';
 % Number of areas to consider (the first N_areas areas of the data). Leave

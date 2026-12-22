@@ -25,7 +25,7 @@ function LEiDA_stats_TransitionMatrix(data_dir,file_P,save_dir,selectedK)
 % bootstraps, subject or scan level) are the ones used in
 % LEiDA_stats_FracOccup (see LEiDA_compare_conditions.m)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with leading eigenvectors (output from LEiDA_data.m)

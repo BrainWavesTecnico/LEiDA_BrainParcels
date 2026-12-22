@@ -34,7 +34,7 @@ function Plot_Centroid_Pyramid(data_dir,cond,parcellation,n_areas,cortex_dir,sta
 %               corresponding overlap with the resting-state networks
 %               defined by Yeo et al., 2011
 %
-% Authors: Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with the clustering results (output from LEiDA_cluster.m)

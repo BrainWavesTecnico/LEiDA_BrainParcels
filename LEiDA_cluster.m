@@ -3,6 +3,10 @@ function [Kmeans_results,rangeK] = LEiDA_cluster(data_dir,rangeK)
 % Cluster all leading eigenvectors into a set of K clusters
 % using the K-means algorithm. 
 % This function returns an optimal solution for each value of K.
+% The random numbers have a fixed seed, so that the same eigenvectors always
+% give the same FC states, in the same order, for any rangeK (on the same
+% computer setup: small differences are possible between runs with and
+% without parallel computing, or between Matlab versions).
 %
 % INPUT:
 % data_dir         directory where the LEiDA_EigenVectors file is saved
@@ -12,7 +16,7 @@ function [Kmeans_results,rangeK] = LEiDA_cluster(data_dir,rangeK)
 % Kmeans_results   clustering solutions for the range of values K
 % rangeK           range of values of K considered for clustering
 %
-% Author: Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CLUSTERING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%');
@@ -45,11 +49,19 @@ replicates = 25; %ceil(20 + size(V1_all,1)/400);
 disp(' ');
 disp('Clustering eigenvectors into:')
 
+% Seed of the random numbers (change it to check that the FC states do not
+% depend on the initialisation)
+seed = 0;
+
 % For each K do:
 for K = 1:length(rangeK)
     disp(['- ' num2str(rangeK(K)) ' FC states'])
+    % Each replicate uses its own substream of the random numbers, so that the
+    % results are reproducible with parallel computing
+    stream = RandStream('mlfg6331_64','Seed',seed);
     [IDX, C, SUMD, D] = kmeans(V1_all,rangeK(K),'Distance','Cosine','Replicates',replicates,'MaxIter',500,'OnlinePhase','off',...,
-                              'Display','off','Options',statset('UseParallel',use_parallel));
+                              'Display','off','Options',statset('UseParallel',use_parallel,...
+                              'UseSubstreams',true,'Streams',stream));
     
                          
     % ind_sort sorts the clusters in descending order of occupancy

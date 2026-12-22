@@ -14,7 +14,7 @@ function V_dst = Resample_labels(V_src,A_src,size_dst,A_dst)
 % OUTPUT:
 % V_dst     labels in the destination grid (0 outside the source volume)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 [I,J,K] = ndgrid(1:size_dst(1),1:size_dst(2),1:size_dst(3));
 % Destination voxels -> world (mm) -> source voxels

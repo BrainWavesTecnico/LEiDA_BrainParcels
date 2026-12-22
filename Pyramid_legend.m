@@ -10,7 +10,7 @@ function Pyramid_legend(L,lines,rangeK,top_offset)
 % top_offset  space left empty above the legend, in rows of the pyramid
 %           (e.g. for the reference of the Yeo networks; default 0)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if nargin < 4 || isempty(top_offset)
     top_offset = 0;
