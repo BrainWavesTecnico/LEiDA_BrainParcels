@@ -26,6 +26,12 @@ if nargin < 3
     error('LEiDA:centroid','Set the parameters and run the analysis from LEiDA_Main (Analyse_states)');
 end
 
+if isempty(Atlas_Nparcels(P.Parcellation))
+    disp(['Summary of FC state ' num2str(Centroid) ' (K = ' num2str(SelectK) ...
+          ') skipped: it needs a parcellation (NIfTI file or atlas of ParcelsMNI2mm.mat)'])
+    return
+end
+
 % Statistics of the study design, and folder to save the figure
 stats_file = [P.design_dir 'LEiDA_Stats_FracOccup.mat'];
 if ~isfile(stats_file)

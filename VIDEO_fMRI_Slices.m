@@ -9,7 +9,7 @@ function VIDEO_fMRI_Slices
 
 % Choose scan, unzip and load to Workspace
 % USER ADAPT TO THE EXTENSION WHERE YOU HAVE A .nii file
-fMRI_file='/Users/joana/Documents/Work/Conferences/NeurimageCourse/SPMexercise/SPMexercise/swrrasub-MRI201906051BART007_task-reappraisal_run-01_bold.nii';
+fMRI_file='/path/to/data/sub-01_task-rest_bold.nii';
 %gunzip(fMRI_file); %uncomment if it is a .nii.gz
 fMRI=niftiread(fMRI_file);
 

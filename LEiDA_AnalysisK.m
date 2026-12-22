@@ -31,7 +31,8 @@ if ~any(P.rangeK == SelectK)
     error('LEiDA:analysisK','K = %d is not in the range of K computed (%d to %d)',SelectK,P.rangeK(1),P.rangeK(end));
 end
 if isempty(Atlas_Nparcels(P.Parcellation))
-    error('LEiDA:analysisK','The figures need a parcellation available in ParcelsMNI2mm.mat');
+    disp(['Figures for K = ' num2str(SelectK) ' skipped: they need a parcellation (NIfTI file or atlas of ParcelsMNI2mm.mat)'])
+    return
 end
 
 % Statistics of the study design, and folder to save the figures

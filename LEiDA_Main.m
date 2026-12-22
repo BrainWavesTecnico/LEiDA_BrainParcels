@@ -37,31 +37,31 @@ function LEiDA_Main
 % ------------------------------ DIRECTORIES ------------------------------
 % Folder with the input data. Files are searched in this folder and in all
 % its subfolders (e.g. sub-XXX/ses-YYY/):
-P.Data_directory = '/Users/user/Documents/Research/MIGRAINE/func_task-rest/data/parcellated_data/';
+P.Data_directory = '/path/to/data/';
 % Folder where the results will be saved (a subfolder LEiDA_Results_<run_name>
 % is created inside it):
-P.Results_directory = '/Users/user/Documents/Research/MIGRAINE/LEiDA_Results/';
+P.Results_directory = '/path/to/results/';
 % Name of the run, used to name the folder with the results:
-P.run_name = 'MIGRAINE_AAL90';
+P.run_name = 'MyStudy_AAL116';
 
 % ------------------------------ INPUT DATA -------------------------------
 % Space of the input data:
 %   'parcellated' : one file per scan with the time series of each area
-%   'MNI'         : one 4D NIfTI file per scan in MNI 2mm space, which is
-%                   first parcellated using the atlas in Parcellation
+%   'MNI'         : one 4D NIfTI file per scan in MNI space (any resolution),
+%                   which is first parcellated using the atlas in Parcellation
 P.Data_space = 'parcellated';
 % Files to use (* is a wildcard). Only files matching this pattern are
-% considered, e.g. '*BOLDpreprocessed_rp_mo_csf_wm_nui-parcellatedAAL90.mat'
+% considered, e.g. '*_parcellatedAAL116.mat'
 % for parcellated data or '*.nii.gz' for data in MNI space:
-P.File_pattern = '*BOLDpreprocessed_rp_mo_csf_wm_nui-parcellatedAAL90.mat';
+P.File_pattern = '*.mat';
 % Orientation of the parcellated data ('AreasxTime', 'TimexAreas' or
 % 'auto' to detect it from the number of areas in the atlas):
-P.Data_orientation = 'AreasxTime';
+P.Data_orientation = 'auto';
 % Name of the variable with the time series inside the .mat files
 % ('' to detect it automatically):
 P.Data_variable = '';
 % Optional text file with the IDs of the subjects to include (one per
-% line, e.g. sub-control019). Leave '' to use all files matching
+% line, e.g. sub-01). Leave '' to use all files matching
 % File_pattern:
 P.Subject_list = '';
 
@@ -72,7 +72,7 @@ P.Subject_list = '';
 %     space, at its own resolution (e.g. the same file used to parcellate
 %     the data). Names of the areas can be given in a text file with the
 %     same name and extension .txt/.tsv/.csv (one area per line, see
-%     Load_atlas). E.g. '/Users/user/Atlases/HarvardOxford-cort-maxprob-thr25-2mm.nii.gz'
+%     Load_atlas). E.g. '/path/to/atlases/HarvardOxford-cort-maxprob-thr25-2mm.nii.gz'
 %   - one of the atlases included in ParcelsMNI2mm.mat (FSL MNI152 2mm
 %     grid): 'AAL116', 'AAL120', 'dbs80', 'Desikan', 'Schaefer100',
 %     'glasser360'
@@ -81,7 +81,7 @@ P.Parcellation = 'AAL116';
 % Number of areas to consider (the first N_areas areas of the data). Leave
 % empty [] to use all areas in the data (or all parcels of the atlas for
 % data in MNI space). E.g. 90 to use only the cerebrum areas of AAL116.
-P.N_areas = 90;
+P.N_areas = [];
 
 % --------------------------- SIGNAL PROCESSING ---------------------------
 % Repetition time (TR) of the fMRI data in seconds (if unknown set to 1):
@@ -135,9 +135,9 @@ Common.n_bootstraps = 1000;
 % How to assign each scan to a condition:
 %   'filename' : a scan belongs to the condition whose tag (in
 %                Condition_tags) is found in its file path (relative to
-%                Data_directory, e.g. sub-patient001/ses-ictal/...). A
+%                Data_directory, e.g. sub-patient01/ses-01/...). A
 %                condition can group several tags, given as a cell, e.g.
-%                {{'ses-interictal','ses-preictal','ses-postictal'},'ses-ictal'}
+%                {{'ses-01','ses-02'},'ses-03'}
 %   'metadata' : the condition is read from a table (.csv or .xlsx) with
 %                one row per subject (or per subject and session), in the
 %                column Condition_column; Condition_tags are its values
@@ -146,9 +146,9 @@ Common.Condition_source = 'filename';
 % Metadata table (only used if Condition_source = 'metadata'). In
 % spreadsheets with several sheets, all sheets are read and the name of
 % the sheet is available as a column named 'sheet':
-Common.Metadata_file = '/Users/user/Documents/Research/MIGRAINE/Demographic_Clinical_Data.xlsx';
+Common.Metadata_file = '/path/to/metadata.xlsx';
 % Columns with the subject IDs and session IDs (as found in the folder/file
-% names, e.g. sub-control019 and ses-midcycle; session '' if one scan per
+% names, e.g. sub-01 and ses-01; session '' if one scan per
 % subject):
 Common.Metadata_subject_column = 'subject';
 Common.Metadata_session_column = 'session';
@@ -161,26 +161,25 @@ Common.Metadata_session_column = 'session';
 %   Condition_names  names of the conditions in the figures (same order)
 %   Condition_column (only for 'metadata') column with the condition
 
+% Example 1: two groups of subjects, identified by a tag in the file paths
 d = 'Controls_vs_Patients';
-Designs.(d).Condition_source = 'metadata';
-Designs.(d).Condition_column = 'sheet';
-Designs.(d).Condition_tags = {'controls','patients'};
+Designs.(d).Condition_tags = {'sub-control','sub-patient'};
 Designs.(d).Condition_names = {'Controls','Patients'};
 
-d = 'Controls_Interictal_Ictal';
-Designs.(d).Condition_tags = {'sub-control','ses-interictal','ses-ictal'};
-Designs.(d).Condition_names = {'Controls','Interictal','Ictal'};
+% Example 2: two sessions of the same subjects
+d = 'Session1_vs_Session2';
+Designs.(d).Condition_tags = {'ses-01','ses-02'};
+Designs.(d).Condition_names = {'Session 1','Session 2'};
 
-d = 'NonIctal_vs_Ictal';
-Designs.(d).Condition_tags = {{'ses-interictal','ses-preictal','ses-postictal'},'ses-ictal'};
-Designs.(d).Condition_names = {'Non-ictal','Ictal'};
-
-d = 'Migraine_cycle';
-Designs.(d).Condition_tags = {'ses-interictal','ses-preictal','ses-ictal','ses-postictal'};
-Designs.(d).Condition_names = {'Interictal','Pre-ictal','Ictal','Post-ictal'};
+% Example 3: groups defined in a column of a metadata table
+d = 'Groups_from_metadata';
+Designs.(d).Condition_source = 'metadata';
+Designs.(d).Condition_column = 'group';
+Designs.(d).Condition_tags = {'control','patient'};
+Designs.(d).Condition_names = {'Controls','Patients'};
 
 % Design analysed in this run:
-Design_name = 'Migraine_cycle';
+Design_name = 'Controls_vs_Patients';
 
 %% 3: STEPS TO RUN
 
@@ -196,10 +195,10 @@ Save_centroids_nifti = 1;
 Run_design = 1;
 % Values of K whose FC states are analysed (LEiDA_AnalysisK), e.g. [6 9];
 % [] for none:
-Analyse_K = 6;
+Analyse_K = [];
 % FC states analysed individually (LEiDA_AnalysisCentroid), one row
 % [K c] per FC state, e.g. [6 4; 9 2]; [] for none:
-Analyse_states = [6 4];
+Analyse_states = [];
 
 % AFTER FILLING IN THE INPUT PARAMETERS:
 % ||||||||||||||||||||||||||||||| CLICK RUN |||||||||||||||||||||||||||||||

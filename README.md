@@ -7,7 +7,7 @@
 5. [Statistics](#statistics)
 6. [Format of the inputs](#format-of-the-inputs)
 7. [Functions](#functions)
-8. [Not yet integrated in LEiDA_Main](#not-yet-integrated-in-leida_main)
+8. [Additional analyses](#additional-analyses)
 
 ---
 
@@ -15,7 +15,7 @@
 
 Clone or download this repository into a folder. *LEiDA_Main* adds the folder with the toolbox functions to the Matlab path automatically.
 
-> Requires MATLAB R2020b or later, with the Statistics and Machine Learning Toolbox. The Parallel Computing Toolbox (optional) speeds up the clustering.
+> Requires MATLAB R2020b or later, with the Statistics and Machine Learning Toolbox, the Signal Processing Toolbox (Hilbert transform and filters) and the Image Processing Toolbox (NIfTI files). The Parallel Computing Toolbox (optional) speeds up the clustering.
 
 ---
 
@@ -50,7 +50,7 @@ A typical sequence:
 - ***File_pattern***: pattern of the file names to use (`*` is a wildcard), e.g. `'*BOLDpreprocessed_rp_mo_csf_wm_nui-parcellatedAAL90.mat'` or `'*.nii.gz'`;
 - ***Data_orientation***: `'AreasxTime'`, `'TimexAreas'` or `'auto'`;
 - ***Data_variable***: name of the variable (or struct field) with the time series in .mat files; `''` to detect it automatically;
-- ***Subject_list***: optional text file with the IDs of the subjects to include (one per line, e.g. `sub-control019`); `''` to use all files;
+- ***Subject_list***: optional text file with the IDs of the subjects to include (one per line, e.g. `sub-01`); `''` to use all files;
 - ***Parcellation***: atlas of the data, needed to parcellate data in MNI space and to render the FC states in the brain. Either the full path of the atlas as a NIfTI file with integer labels in MNI space, at its own resolution (as delivered, e.g. the same file used to parcellate the data), or one of the atlases included in *ParcelsMNI2mm.mat* (FSL MNI152 2mm grid): `'AAL116'`, `'AAL120'`, `'dbs80'`, `'Desikan'`, `'Schaefer100'`, `'glasser360'`. The names of the areas of a NIfTI atlas can be given in a text file with the same name and extension .txt, .tsv or .csv (one area per line, in the order of the labels, optionally preceded by the label number). `''` if no atlas is available (the brain figures are then skipped);
 - ***N_areas***: number of areas to consider (the first *N_areas* of the data, e.g. 90 for the cerebrum areas of AAL116); `[]` for all;
 - ***TR***, ***apply_filter***, ***flp***, ***fhi***: repetition time (s) and optional band-pass filter (0/1, lowpass and highpass frequencies);
@@ -70,7 +70,7 @@ Settings common to all designs (*Common.<field>*), which each design can overrid
 
 Each design is defined as *Designs.<name>* with:
 
-- ***Condition_tags***: conditions to compare: tags in the file paths (`'filename'`) or values of *Condition_column* (`'metadata'`). A condition can group several tags, e.g. `{{'ses-interictal','ses-preictal','ses-postictal'},'ses-ictal'}`. Scans not in any condition are left out of the statistics;
+- ***Condition_tags***: conditions to compare: tags in the file paths (`'filename'`) or values of *Condition_column* (`'metadata'`). A condition can group several tags, e.g. `{{'ses-01','ses-02'},'ses-03'}`. Scans not in any condition are left out of the statistics;
 - ***Condition_names***: names of the conditions in the figures, in the same order;
 - ***Condition_column*** (`'metadata'` only): column with the condition.
 
@@ -78,7 +78,7 @@ Each design is defined as *Designs.<name>* with:
 
 ### 3. Steps to run
 
-- ***Run_eigenvectors***, ***Run_clustering***: 1 to compute the eigenvectors / clusters again; 0 to reuse those of a previous run (computed anyway if not found);
+- ***Run_eigenvectors***, ***Run_clustering***: 1 to compute the eigenvectors / clusters again; 0 to reuse those of a previous run (computed anyway if not found). If the settings of the data or of the filter changed since the eigenvectors were computed, the analysis stops and asks for another *run_name* or *Run_eigenvectors* = 1;
 - ***Save_centroids_nifti***: 1 to save the centroids of all K as NIfTI files (one 4D file per K, one volume per FC state), e.g. to view them in FSLeyes or MRIcroGL;
 - ***Run_design***: 1 to compute the statistics and figures of the design for all K; 0 to reuse them;
 - ***Analyse_K***: values of K whose FC states are analysed (e.g. `[6 9]`; `[]` for none);
@@ -100,7 +100,7 @@ Results_directory/LEiDA_Results_<run_name>/
         LEiDA_Conditions.mat        condition of each scan, Scan_info with the metadata
         LEiDA_Stats_FracOccup.mat   fractional occupancy, p-values, effect sizes and CIs
         FracOccup_pvalues           p-values across K for each pair of conditions
-        FracOccup_effetcsize        effect sizes across K for each pair of conditions
+        FracOccup_effectsize        effect sizes across K for each pair of conditions
         FracOccup_Barplot_*         pyramids of barplots (all conditions, and each pair)
         Centroid_Pyramid_*          FC states for all K, colored by Yeo network, with the fractional occupancy of each condition
         K<K>/                       figures of LEiDA_AnalysisK
@@ -129,7 +129,7 @@ Differences between each pair of conditions are tested for each FC state and eac
 The input data should be contained in the folder specified in *Data_directory* (or its subfolders), with one file per scan. Subject and session IDs are read from BIDS-like paths (`sub-XXX`, `ses-YYY`); if the path has no `sub-XXX`, the file name is used as the subject ID. The time series data can be supplied in the following formats:
 
 - A (no. of brain areas $\times$ no. of time points) or (no. of time points $\times$ no. of brain areas) matrix (see *Data_orientation*) for each scan. The file can be either a Matlab file (.mat), a text file (.txt) or a .1D file. If the .mat file contains several variables or a struct, set *Data_variable* to the name of the variable/field with the time series (by default, a variable or field named `data` is used);
-- A 4D NIfTI file (.nii or .nii.gz) in MNI 2mm space for each scan, with *Data_space* set to `'MNI'`.
+- A 4D NIfTI file (.nii or .nii.gz) in MNI space (any resolution) for each scan, with *Data_space* set to `'MNI'`.
 
 ---
 
@@ -171,53 +171,34 @@ Figures:
 | *Plot_FO_boxplot* | Fractional occupancy of one FC state per subject in each condition, with the significant pairs |
 | *Plot_K_links_in_cortex*, *Plot_K_nodes_in_cortex*, *Plot_K_3Dbrain*, *Plot_K_matrix*, *Plot_K_vector_numbered*, *Plot_K_boxplot_FO*, *Plot_K_repertoire*, *Plot_K_overlap_yeo_nets* | Figures of the FC states of one K (see LEiDA_AnalysisK) |
 
-Helpers: *Atlas_Nparcels* (parcels of an atlas), *Nifti_affine* (voxel to mm transformation of a NIfTI image), *Resample_labels* (labels to another voxel grid, nearest neighbour), *Parcellation_labels* (area names), *Parcel_centers* (area centers), *Areas_order* (left/right order of AAL areas), *Yeo_colors* (colors and names of the Yeo networks), *Significance_color* (colors of the significance levels), *FracOccup_mean_sem* and *FracOccup_values* (fractional occupancy per subject or scan), *Draw_links_in_cortex*, *Plot_Yeo_reference*, *Pyramid_layout*, *Pyramid_axes*, *Pyramid_labels*, *Pyramid_legend* (layout of the pyramid figures), *Save_png* (600 dpi), *subplot_tight*.
+Helpers: *Atlas_Nparcels* (parcels of an atlas), *Nifti_affine* (voxel to mm transformation of a NIfTI image), *Resample_labels* (labels to another voxel grid, nearest neighbour), *Parcellation_labels* (area names), *Parcel_centers* (area centers), *Areas_order* (left/right order of AAL areas), *Yeo_colors* (colors and names of the Yeo networks), *Significance_color* (colors of the significance levels), *FracOccup_mean_sem* and *FracOccup_values* (fractional occupancy per subject or scan), *Draw_links_in_cortex*, *Plot_Yeo_reference*, *Pyramid_layout*, *Pyramid_axes*, *Pyramid_labels*, *Pyramid_legend* (layout of the pyramid figures), *Load_signal* (time series of one scan), *Eigenvector_settings* and *Changed_settings* (detect changes in the settings of the eigenvectors), *Save_png* (600 dpi), *subplot_tight*.
 
 ---
 
-## Not yet integrated in LEiDA_Main
+## Additional analyses
 
-These functions have not been revised yet and still have their own parameters (and paths of a previous study) in their first section. They will be integrated as additional steps of *LEiDA_Main*.
+These functions are run after *LEiDA_Main* (with *Run_design* = 1), on the results of one run and study design. Set the parameters in *Section A* of each function and click *Run*:
 
-### LEiDA Transitions K
+- ***Results_directory***, ***run_name***, ***Design_name***: as set in *LEiDA_Main*;
+- ***SelectK***: number of FC states K to analyse;
+- ***Subject*** (*LEiDA_StateTime* only): subject ID, or any other part of the file path that identifies the scan (the first scan found is plotted).
 
-The function ***LEiDA_TransitionsK.m*** should be used to analyse the state-to-state transitions considering a state space of dimension to be defined by the user, i.e., by the value selected for K. This function is divided into two sections. The user is expected to only need to change the inputs in *Section A*.
+The results are saved in the folder `K<K>` of the study design.
 
-Input parameters:
+### LEiDA_TransitionsK
 
-- ***SelectK***: define the number of PL states (K) to consider for further analyses;
-- ***LEiDA_directory***: main directory of the LEiDA Toolbox; this should be a folder containing a folder (for example, designated LEiDA_Functions) which contains all the functions available in the toolbox;
-- ***run_name***: name of the current run to be used to create a folder to save the results from the LEiDA analyses;
+- Computes the transition probability matrix (TPM) of each scan and compares the state-to-state transition probabilities between conditions with permutation tests, with the same options as the fractional occupancy (*LEiDA_Stats_TransitionMatrix.mat*);
+- Plots the mean TPM of each condition;
+- Plots the differences in transition probabilities between conditions.
 
-After filling the input parameters click *Run* on your Matlab dashboard.
+### LEiDA_StateTime
 
-Output:
+- Plots the state time courses of all scans in each condition;
+- Plots the state time course of one scan over its fMRI signal (blocks), and as a stairs plot.
 
-- Computes the Transition Probability Matrix (TPM) for each participant and performs permutation tests to compre the state-to-state transition probabilities between conditions. The results are saved in the file *LEiDA_Stats_TransitionMatrix.mat* to the folder corresponding to selected K;
-- Plots the mean TPM for each condition;
-- Plots the intergroup differences between state-to-state transition probabilties;
-
----
-
-### LEiDA State Time Courses
-
-The function ***LEiDA_StateTime.m*** should be used to analyse the state time courses defined for a specified value of K across participants and for a given subject. This function is divided into two sections. The user is expected to only need to change the inputs in *Section A*.
-
-Input parameters:
-
-- ***SelectK***: define the number of PL states (K) to consider for further analyses;
-- ***Subject***: define the subject whose state time course should be plotted. The user should provide the filename or an ID/number that uniquely identified the subject;
-- ***LEiDA_directory***: main directory of the LEiDA Toolbox; this should be a folder containing a folder (for example, designated LEiDA_Functions) which contains all the functions available in the toolbox;
-- ***run_name***: name of the current run to be used to create a folder to save the results from the LEiDA analyses;
-
-After filling the input parameters click *Run* on your Matlab dashboard.
-
-Output:
-
-- Plots the state time courses considering K PL states for all participants and separates them by condition;
-- Plots the state time course for a given subject as cluster blocks;
-- Plots the state time course for a given subject as stairs plot;
 ### Other functions
+
+These functions have not been revised for V2.0 and still need their own parameters:
 
 - *LEiDA_diam_cluster*, *pdfc_diametrical_clustering*, *pdfc_diametrical_clustering_plusplus*: diametrical clustering, an alternative to k-means;
 - *cluster_performance*, *cluster_stability*, *dunns*, *rand_index*: quality and stability of the clustering solutions;

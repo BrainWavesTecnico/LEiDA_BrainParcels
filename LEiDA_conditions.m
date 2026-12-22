@@ -9,14 +9,14 @@ function [Index_Conditions,Condition_tags,Scan_info] = LEiDA_conditions(data_dir
 % Condition_tags    'filename': tags to search in the file path of each
 %                   scan, e.g. {'sub-control','sub-patient'}; a condition
 %                   can group several tags, e.g.
-%                   {{'ses-interictal','ses-preictal','ses-postictal'},'ses-ictal'}
+%                   {{'ses-01','ses-02'},'ses-03'}
 %                   'metadata': values of condition_column to compare;
 %                   {} to use all values found
 % metadata_file     table with one row per subject (or subject and session)
 % subject_column    column of the table with the subject IDs (as in the
-%                   file paths, e.g. sub-control019)
+%                   file paths, e.g. sub-01)
 % session_column    column of the table with the session IDs (as in the
-%                   file paths, e.g. ses-midcycle); '' if one scan per
+%                   file paths, e.g. ses-01); '' if one scan per
 %                   subject
 % condition_column  column of the table with the condition; in
 %                   spreadsheets with several sheets, use 'sheet' for the

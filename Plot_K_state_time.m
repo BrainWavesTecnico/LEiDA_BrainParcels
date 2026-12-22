@@ -1,10 +1,12 @@
-function Plot_K_state_time(data_dir,save_dir,selectedK)
+function Plot_K_state_time(data_dir,file_P,save_dir,selectedK)
 %
 % Plot the state time courses for all participants and make pie plots with
 % the percentage of time spent in each state
 %
 % INPUT:
 % data_dir      directory where LEiDA results are stored
+% file_P        file with the fractional occupancy statistics of the study
+%               design (LEiDA_Stats_FracOccup.mat, full path)
 % save_dir      directory to save results for selected optimal K
 % selectedK     K defined by the user
 %
@@ -19,8 +21,6 @@ function Plot_K_state_time(data_dir,save_dir,selectedK)
 file_V1 = 'LEiDA_EigenVectors.mat';
 % File with the Kmeans results (output from LEiDA_cluster.m)
 file_cluster = 'LEiDA_Clusters.mat';
-% File with results for the fractional occupancy (output from LEiDA_stats_FracOccup.m)
-file_P = 'LEiDA_Stats_FracOccup.mat';
 
 % Load required data:
 if isfile([data_dir file_V1])
@@ -29,9 +29,7 @@ end
 if isfile([data_dir file_cluster])
     load([data_dir file_cluster], 'Kmeans_results', 'rangeK');
 end
-if isfile([data_dir file_P])
-    load([data_dir file_P], 'cond', 'Index_Conditions');
-end
+load(file_P, 'cond', 'Index_Conditions');
 
 % Number of conditions of the experiment
 n_Cond = size(cond,2);
@@ -40,8 +38,9 @@ n_Cond = size(cond,2);
 [Ts,~] = hist(Time_sessions,unique(Time_sessions));
 Tmax = max(Ts(:));
 
-% Compute the number of subjects belonging to each condition
-[nSub_cond,~] = hist(Index_Conditions,unique(Index_Conditions));
+% Compute the number of scans belonging to each condition (scans that are
+% not in any condition have index 0 and are not counted)
+nSub_cond = arrayfun(@(c) nnz(Index_Conditions == c),1:n_Cond);
 nSub_cond_max = max(nSub_cond(:));
 
 % Vector to save the state time courses for each subject by condition
@@ -85,7 +84,7 @@ for c = 1:n_Cond
     Xlb = 0.99*max(Xlm);                    % set horizontally at midpoint
     Ylb = 0.99*max(Ylm);                  % and just 1% below minimum y value
     hXLbl = xlabel('Time','Position',[Xlb Ylb],'VerticalAlignment','top','HorizontalAlignment','center'); 
-    ylabel('Subjects')
+    ylabel('Scans')
     title(cond{c},'interpreter','none')
     box off
     hold on

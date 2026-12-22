@@ -7,7 +7,9 @@ function P = LEiDA_Start(P)
 % The eigenvectors (LEiDA_EigenVectors.mat) and clusters
 % (LEiDA_Clusters.mat) are computed only if P.Run_eigenvectors or
 % P.Run_clustering are 1, or if they are not found in the results folder;
-% otherwise those of a previous run are reused.
+% otherwise those of a previous run are reused. The settings used to compute
+% the eigenvectors are saved with them: if they differ from the ones set in
+% LEiDA_Main, the analysis stops instead of reusing outdated results.
 %
 % INPUT:
 % P         parameters set in LEiDA_Main
@@ -39,6 +41,9 @@ end
 
 %% LEADING EIGENVECTORS
 
+% Settings that determine the eigenvectors
+Settings = Eigenvector_settings(P);
+
 file_V1 = [P.leida_results 'LEiDA_EigenVectors.mat'];
 if P.Run_eigenvectors || ~isfile(file_V1)
     Data_directory = P.Data_directory;
@@ -60,9 +65,29 @@ if P.Run_eigenvectors || ~isfile(file_V1)
     % Compute the leading eigenvectors of the data
     LEiDA_data(Data_directory,File_pattern,P.leida_results,P.N_areas,N_parcels,...
                Data_orientation,Data_variable,P.Subject_list,P.apply_filter,P.flp,P.fhi,P.TR);
+    save(file_V1,'Settings','-append');
     % The clusters must be computed again for the new eigenvectors
     P.Run_clustering = 1;
 else
+    if ismember('Settings',who('-file',file_V1))
+        S = load(file_V1,'Settings','N_areas');
+        changed = Changed_settings(S.Settings,Settings,S.N_areas);
+        if ~isempty(changed)
+            error('LEiDA:settings',['The eigenvectors in %s were computed with different settings (%s). ' ...
+                  'Use another run_name, or set Run_eigenvectors = 1 to compute them again.'], ...
+                  file_V1,strjoin(changed,', '));
+        end
+        if ~strcmp(S.Settings.Data_directory,P.Data_directory)
+            % Not an error, since the same data may have been moved
+            warning('LEiDA:settings',['The eigenvectors were computed from the data in %s, not in %s. ' ...
+                    'If the data are different, use another run_name or set Run_eigenvectors = 1.'], ...
+                    S.Settings.Data_directory,P.Data_directory);
+            P.Data_directory = S.Settings.Data_directory;
+        end
+    else
+        warning('LEiDA:settings',['The eigenvectors in %s were computed with a previous version, which did not ' ...
+                'save their settings: check that they match the ones set in LEiDA_Main'],file_V1);
+    end
     disp(['Using the leading eigenvectors computed before (' file_V1 ')'])
 end
 % Number of areas used
