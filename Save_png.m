@@ -6,7 +6,7 @@ function Save_png(Fig,file)
 % Fig       figure handle
 % file      full path of the .png file
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if exist('exportgraphics','file')
     exportgraphics(Fig,file,'Resolution',600);

@@ -11,7 +11,7 @@ function [Kmeans_results,rangeK] = LEiDA_diam_cluster(data_dir)
 % Kmeans_results   clustering solutions for the range of values K
 % rangeK           range of values of K considered for clustering
 %
-% Author: Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CLUSTERING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%');

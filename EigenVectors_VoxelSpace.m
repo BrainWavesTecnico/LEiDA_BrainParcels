@@ -16,7 +16,7 @@ function EigenVectors_VoxelSpace(data_dir,save_dir,leida_dir,selectedK)
 % mean_V1       mean leading eigenvectors based on the time courses of PL
 %               states obtained from running the K-means algorithm
 %
-% Author: Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % INPUT EXAMPLES:

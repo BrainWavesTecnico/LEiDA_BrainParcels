@@ -16,7 +16,7 @@ function Plot_FO_boxplot(stats_file,k,c,rangeK,state_color,compact)
 % compact       true for small panels: only the significant pairs are
 %               shown, without text (default false)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if nargin < 6 || isempty(compact)
     compact = false;

@@ -12,7 +12,7 @@ function A = Nifti_affine(info)
 %
 % The sform is used if present (sform_code > 0), otherwise the qform.
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if isfield(info,'raw') && isfield(info.raw,'sform_code') && info.raw.sform_code > 0
     % NIfTI sform, which applies to voxel indices starting at 0

@@ -17,7 +17,7 @@ function [values,subjects] = FracOccup_values(P,Index_Conditions,Subjects,stats_
 % values            (1 x n_Cond) cell with the values of each condition
 % subjects          (1 x n_Cond) cell with the subject of each value
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 values = cell(1,n_Cond);
 subjects = cell(1,n_Cond);

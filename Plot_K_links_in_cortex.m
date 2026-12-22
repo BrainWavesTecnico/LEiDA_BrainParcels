@@ -14,7 +14,7 @@ function Plot_K_links_in_cortex(data_dir,save_dir,selectedK,parcellation)
 % .fig/.png     Plot of the links between positive areas in the centroids
 %               in a glass brain for each FC state
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 load([data_dir 'LEiDA_Clusters.mat'], 'Kmeans_results', 'rangeK');

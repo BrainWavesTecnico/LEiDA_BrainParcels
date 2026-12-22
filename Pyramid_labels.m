@@ -8,7 +8,7 @@ function Pyramid_labels(L,rangeK,cols_per_state)
 % rangeK          values of K (one per row)
 % cols_per_state  number of grid columns used by each FC state
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 for k = 1:length(rangeK)
     annotation('textbox',[0 L.bottom+(L.n_rows-k)*L.h L.left L.h],'String',['K=' num2str(rangeK(k))],...

@@ -11,7 +11,7 @@ function Draw_links_in_cortex(Vc, MNI_coord, scortex, n_links)
 % scortex    smoothed brain mask
 % n_links    number of links to plot
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 hold on

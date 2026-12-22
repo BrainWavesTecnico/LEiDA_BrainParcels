@@ -11,7 +11,7 @@ function Plot_K_V1_VoxelSpace(leida_dir,selectedK,parcellation)
 % .fig/.png     Plot of centroids rendered in 3D glass brain in MNI 10mm
 %               voxel space colored according to overlap with Yeo RSNs
 %
-% Authors: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % INPUT EXAMPLES:

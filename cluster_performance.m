@@ -15,7 +15,7 @@ function cluster_performance(data_dir)
 %               coefficient and CH index for each number of clusters
 %
 % Author: Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
-%         Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+%         Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 % Input example:
 % data_dir = 'D:/LEiDA_Toolbox/LEiDA_results/';

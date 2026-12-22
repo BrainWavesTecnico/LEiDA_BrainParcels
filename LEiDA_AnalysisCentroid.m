@@ -19,11 +19,17 @@ function LEiDA_AnalysisCentroid(P,SelectK,Centroid)
 %
 % Tutorial: README.md
 % Version:  V2.0, October 2026
-% Authors:  Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Authors:  Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %           Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 if nargin < 3
     error('LEiDA:centroid','Set the parameters and run the analysis from LEiDA_Main (Analyse_states)');
+end
+
+if isempty(Atlas_Nparcels(P.Parcellation))
+    disp(['Summary of FC state ' num2str(Centroid) ' (K = ' num2str(SelectK) ...
+          ') skipped: it needs a parcellation (NIfTI file or atlas of ParcelsMNI2mm.mat)'])
+    return
 end
 
 % Statistics of the study design, and folder to save the figure

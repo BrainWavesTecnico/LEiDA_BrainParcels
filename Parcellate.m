@@ -26,7 +26,7 @@ function Parcellate(data_dir,file_pattern,save_dir,parcellation,n_areas)
 % the scan) or NaN are excluded from the mean. Areas without any voxel with
 % signal are NaN (and replaced by low-amplitude noise in LEiDA_data).
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PARCELLATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%');
@@ -60,7 +60,7 @@ for s = 1:numel(files)
     out_dir = fullfile(save_dir,erase([files(s).folder filesep],data_root));
     base_name = regexprep(files(s).name,'\.nii(\.gz)?$','');
     out_file = fullfile(out_dir,[base_name '_' atlas_name '.mat']);
-    if isfile(out_file)
+    if isfile(out_file) && size(getfield(load(out_file,'data'),'data'),1) == n_areas
         disp(['Already parcellated: ' out_file])
         continue
     end

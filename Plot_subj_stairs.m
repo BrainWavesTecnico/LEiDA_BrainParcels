@@ -14,7 +14,7 @@ function Plot_subj_stairs(data_dir,save_dir,selectedK,subj)
 %               subject as a stairs plot
 %
 % Authors: Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
-%          Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+%          Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 % File with leading eigenvectors (output from LEiDA_data.m)
 file_V1 = 'LEiDA_EigenVectors.mat';
@@ -23,28 +23,22 @@ file_cluster = 'LEiDA_Clusters.mat';
 
 % Load required data:
 if isfile([data_dir file_V1])
-    load([data_dir file_V1], 'Time_sessions', 'Data_info', 'idx_data');
+    load([data_dir file_V1], 'Time_sessions', 'Data_info', 'Scan_info', 'idx_data');
 end
 if isfile([data_dir file_cluster])
     load([data_dir file_cluster], 'Kmeans_results', 'rangeK');
 end
 
-% Get the fMRI signal from the subject of interest
-for i = 1:length(idx_data)
-    s = idx_data(i);
-    if contains(Data_info(s).name,string(subj))
-        signal = importdata([Data_info(s).folder '/' Data_info(s).name]);
-        subj_name = Data_info(s).name;
-        if isstruct(signal)
-        % fMRI data should be stored in a field called data
-            signal = signal.data;
-        end
-        T = Time_sessions == s;
-    end
+% Scan of the subject of interest (first one found)
+s = idx_data(find(contains(Scan_info.file(idx_data),string(subj)),1));
+if isempty(s)
+    error('LEiDA:subject','No scan found for subject ''%s''',string(subj));
 end
+subj_name = Data_info(s).name;
+T = Time_sessions == s;
 
-% Get Tmax from the signal
-[~,Tmax] = size(signal);
+% Number of time points of the scan (the first and last have no eigenvector)
+Tmax = nnz(T) + 2;
 
 % Getting cluster assignments for the specific subject
 Ctime = Kmeans_results{rangeK == selectedK}.IDX(T);

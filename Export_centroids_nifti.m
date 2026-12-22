@@ -14,7 +14,7 @@ function Export_centroids_nifti(P)
 % INPUT:
 % P         parameters set in LEiDA_Main (after LEiDA_Start)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 Atlas = Load_atlas(P.Parcellation);
 if isempty(Atlas)

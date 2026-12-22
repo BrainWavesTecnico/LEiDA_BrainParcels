@@ -12,7 +12,7 @@ function L = Pyramid_layout(n_rows,n_cols)
 % OUTPUT:
 % L         struct with the layout (normalized figure units)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 L.n_rows = n_rows;
 L.n_cols = n_cols;

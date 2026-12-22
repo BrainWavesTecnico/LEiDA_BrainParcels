@@ -10,7 +10,7 @@ function MNI_coord = Parcel_centers(parcellation,n_areas)
 % OUTPUT:
 % MNI_coord     (n_areas x 3) center of each area
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 Atlas = Load_atlas(parcellation);
 Volume = Atlas.V;

@@ -15,7 +15,7 @@ function [mean_P,sem_P] = FracOccup_mean_sem(P,Index_Conditions,Subjects,stats_l
 % OUTPUT:
 % mean_P, sem_P     (n_Cond x n_K x max(K)) mean and SEM in each condition
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 dims = [size(P,2) size(P,3)];
 mean_P = zeros([n_Cond dims]);

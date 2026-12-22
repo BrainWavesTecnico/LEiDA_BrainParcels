@@ -14,7 +14,7 @@ function rows_used = Plot_Yeo_reference(L,cortex_dir,scortex)
 % rows_used   height used by the reference, in rows of the pyramid (to
 %             place the legend below it)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 [YeoColor,Yeo_names] = Yeo_colors;
 S = load('ParcelsMNI2mm.mat','V_Yeo7');

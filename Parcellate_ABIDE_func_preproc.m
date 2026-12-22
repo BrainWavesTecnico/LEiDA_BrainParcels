@@ -11,7 +11,7 @@ function Parcellate_ABIDE_func_preproc(data_dir,info_file,save_dir,parcellation,
 % parcellation  parcellation atlas to be used to parcel the data
 % n_areas       number of areas of the parcellation to consider
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % INPUT EXAMPLES:

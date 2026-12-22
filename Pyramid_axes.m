@@ -12,7 +12,7 @@ function ax = Pyramid_axes(L,row,col,n_span,gap)
 % OUTPUT:
 % ax        axes handle
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 
 if nargin < 4 || isempty(n_span)
     n_span = 1;

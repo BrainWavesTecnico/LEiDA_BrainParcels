@@ -34,7 +34,7 @@ function [V1_all,Time_sessions,Data_info] = LEiDA_data(data_dir,file_pattern,sav
 % Also saves Scan_info, a table with the file, subject and session of each
 % scan (subject and session are read from BIDS-like paths, sub-XXX/ses-YYY)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 disp('%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LEADING EIGENVECTORS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%');
@@ -204,52 +204,6 @@ for s = 1:n_scans
     session(s) = regexp(file{s}, 'ses-[A-Za-z0-9]+', 'match', 'once');
 end
 Scan_info = table(file,subject,session);
-end
-
-
-function signal = Load_signal(file,data_variable)
-%
-% Load the time series of one scan from a .mat, .txt or .1D file
-%
-
-[~,~,ext] = fileparts(file);
-if strcmpi(ext,'.mat')
-    S = load(file);
-    names = fieldnames(S);
-    if ~isempty(data_variable)
-        if ~isfield(S,data_variable)
-            error('LEiDA:variable','Variable ''%s'' not found in %s (variables: %s)', ...
-                  data_variable, file, strjoin(names',', '));
-        end
-        signal = S.(data_variable);
-    elseif numel(names) == 1
-        signal = S.(names{1});
-    elseif isfield(S,'data')
-        signal = S.data;
-    else
-        % Use the largest numeric matrix in the file
-        sizes = cellfun(@(n) isnumeric(S.(n))*numel(S.(n)), names);
-        [~,ind] = max(sizes);
-        signal = S.(names{ind});
-    end
-    % Time series inside a struct
-    if isstruct(signal)
-        if ~isempty(data_variable) && isfield(signal,data_variable)
-            signal = signal.(data_variable);
-        elseif isfield(signal,'data')
-            signal = signal.data;
-        else
-            error('LEiDA:variable','Could not find the time series in %s; set Data_variable', file);
-        end
-    end
-else
-    % Text files (.txt, .1D, ...)
-    signal = importdata(file);
-    if isstruct(signal)
-        signal = signal.data;
-    end
-end
-signal = double(signal);
 end
 
 

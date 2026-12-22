@@ -1,4 +1,4 @@
-function LEiDA_stats_TransitionMatrix(data_dir,save_dir,selectedK)
+function LEiDA_stats_TransitionMatrix(data_dir,file_P,save_dir,selectedK)
 %
 % For the selected K compute the transition probability matrix for each
 % participant. Perform hypothesis tests to check for differences in the
@@ -6,6 +6,8 @@ function LEiDA_stats_TransitionMatrix(data_dir,save_dir,selectedK)
 %
 % INPUT:
 % data_dir       directory where the LEiDA results are saved
+% file_P         file with the fractional occupancy statistics of the study
+%                design (LEiDA_Stats_FracOccup.mat, full path)
 % save_dir       directory to save the results from the hypothesis tests
 %                of the comparison of the mean transition probabilities for
 %                the selected K
@@ -23,15 +25,13 @@ function LEiDA_stats_TransitionMatrix(data_dir,save_dir,selectedK)
 % bootstraps, subject or scan level) are the ones used in
 % LEiDA_stats_FracOccup (see LEiDA_compare_conditions.m)
 %
-% Author: Joana Cabral, University of Minho, joanacabral@med.uminho.pt
+% Author: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %         Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with leading eigenvectors (output from LEiDA_data.m)
 file_V1 = 'LEiDA_EigenVectors.mat';
 % File with the Kmeans results (output from LEiDA_cluster.m)
 file_cluster = 'LEiDA_Clusters.mat';
-% File with results for the fractional occupancy (output from LEiDA_stats_FracOccup.m)
-file_P = 'LEiDA_Stats_FracOccup.mat';
 
 % Load required data:
 if isfile([data_dir file_V1])
@@ -40,10 +40,8 @@ end
 if isfile([data_dir file_cluster])
     load([data_dir file_cluster], 'Kmeans_results', 'rangeK');
 end
-if isfile([data_dir file_P])
-    load([data_dir file_P], 'cond', 'P', 'Index_Conditions', 'pair', ...
-         'stats_level', 'n_permutations', 'n_bootstraps');
-end
+load(file_P, 'cond', 'P', 'Index_Conditions', 'pair', ...
+     'stats_level', 'n_permutations', 'n_bootstraps');
 Subjects = Scan_info.subject(idx_data);
 
 % Number of scans considered to compute V1

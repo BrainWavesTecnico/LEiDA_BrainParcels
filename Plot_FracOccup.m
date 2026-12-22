@@ -19,7 +19,7 @@ function Plot_FracOccup(data_dir)
 %               comparison of the fractional occupancy of FC states
 %               for each pair of conditions
 %
-% Authors: Joana Cabral, Universidade do Minho, joanacabral@med.uminho.pt
+% Authors: Joana Cabral, University of Lisbon, joanabcabral@tecnico.ulisboa.pt
 %          Miguel Farinha, ICVS/2CA-Braga, miguel.farinha@ccabraga.pt
 
 % File with results for the fractional occupancy  (output from LEiDA_stats_FracOccup.m)
@@ -204,9 +204,9 @@ for s_ind = 1:length(subplot_indices)
     ylim([0 max(1,ceil(10*max(effectsize(:)))/10)])
     set(gca,'YTick',[0,0.2,0.5,0.8,1])
 end
-Save_png(Fig4, fullfile(data_dir, 'FracOccup_effetcsize.png'));
-saveas(Fig4, fullfile(data_dir, 'FracOccup_effetcsize.fig'),'fig');
-disp('- Plot successfully saved as FracOccup_effetcsize');
+Save_png(Fig4, fullfile(data_dir, 'FracOccup_effectsize.png'));
+saveas(Fig4, fullfile(data_dir, 'FracOccup_effectsize.fig'),'fig');
+disp('- Plot successfully saved as FracOccup_effectsize');
 
 disp(' ')
 
